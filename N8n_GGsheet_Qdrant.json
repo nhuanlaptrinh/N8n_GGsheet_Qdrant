@@ -1,0 +1,2105 @@
+{
+  "name": "Chatbot_NEW",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Tool to Add a Google Drive File to Vector DB",
+        "height": 1200,
+        "width": 4749,
+        "color": 5
+      },
+      "id": "b38eb8d1-4f39-4b55-9b03-f0fd84102b71",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Set File ID_!').item.json.file_id }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain",
+              "sheetsToFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            }
+          }
+        }
+      },
+      "id": "61322dda-5738-4e38-b705-f3a752e6b065",
+      "name": "Download File",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -80,
+        1344
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cXsOhUek8HTGSFoi",
+          "name": "Google Drive account 64"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1fK-b1dOuzwKTRToT8TOchNQME6EFv3jQ",
+          "mode": "list",
+          "cachedResultName": "PDF",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1fK-b1dOuzwKTRToT8TOchNQME6EFv3jQ"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "id": "cc6bd967-11f5-4fef-b8f6-a5de58fa4700",
+      "name": "File Created",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        1184
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cXsOhUek8HTGSFoi",
+          "name": "Google Drive account 64"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1fK-b1dOuzwKTRToT8TOchNQME6EFv3jQ",
+          "mode": "list",
+          "cachedResultName": "PDF",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1fK-b1dOuzwKTRToT8TOchNQME6EFv3jQ"
+        },
+        "event": "fileUpdated",
+        "options": {}
+      },
+      "id": "f7c10577-5ed4-4ae0-b886-38ebbce30c77",
+      "name": "File Updated",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        1424
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cXsOhUek8HTGSFoi",
+          "name": "Google Drive account 64"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## RAG AI Agent with Chat Interface",
+        "height": 1121,
+        "width": 3324
+      },
+      "id": "1f65707c-70a1-4bb1-9d74-2cc938ee15b2",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "demokhach",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "841bc108-9c7a-417c-8cc2-e63ec1a3b0bc",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        352
+      ],
+      "webhookId": "5e7bc971-122a-4d85-9bbd-34b5cf75104d"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "4ec31c40-00e6-4ef4-9e78-e7785088404e",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1776,
+        1456
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "concatenate",
+              "field": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1cde4037-ae27-4f1a-9b9b-90079e012847",
+      "name": "Summarize",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        1456
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2d5d8bc1-7088-4b65-a833-301c3987bfbe"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Pdf"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "2ae7faa7-a936-4621-a680-60c512163034",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Excel 1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "b3b66a9e-8aca-4f0d-9864-f2e03c7a27cd",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Excel 3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "fc193b06-363b-4699-a97d-e5a850138b0e",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "=application/vnd.google-apps.spreadsheet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Excel 2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "bb391e81-4667-4854-8033-e2771d1f69fb",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/vnd.ms-excel",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Excel 4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "f5de71c8-289a-477b-ae62-f336e7286a0c",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "text/csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Csv"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "b69f5605-0179-4b02-9a32-e34bb085f82d",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/vnd.google-apps.document",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Txt"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "a605d52b-093e-47ce-bed4-6c040b465b79",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/msword",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Word 1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "043262f3-55dc-40b0-af44-f2f67aae3aa9",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Word 2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "291a9806-5b16-46b4-a253-4806491d92bc",
+                    "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+                    "rightValue": "application/vnd.ms-word",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Word 3"
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "None"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": 10
+        }
+      },
+      "id": "a368284d-6737-4b58-91e4-dd36068f5df9",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        448,
+        1296
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {}
+      },
+      "id": "047bb5ab-0b59-4a7f-8b7a-e6109aaba8a9",
+      "name": "Extract from Excel",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        1328
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        1504
+      ],
+      "id": "6d0adc90-be15-4a22-91d6-2e607771edb6",
+      "name": "Extract from CSV"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -800,
+        1200
+      ],
+      "id": "be6cb380-0e72-48f6-917c-32bcc9a1fa8e",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "deleteFile",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Set File ID_!').item.json.file_id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1808,
+        1920
+      ],
+      "id": "2e448318-ee40-4d62-a998-6e22fb263c73",
+      "name": "Delete File",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cXsOhUek8HTGSFoi",
+          "name": "Google Drive account 64"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $('Set File ID_!').item.json.file_id }}/copy",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "name": "mimeType",
+              "value": "application/vnd.google-apps.document"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ede55591-4aac-417b-b846-a23712122334",
+      "name": "Convert to Google Doc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1632,
+        1920
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cXsOhUek8HTGSFoi",
+          "name": "Google Drive account 64"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "21651ed3-cfa6-4ef8-940b-fb734b9e4fc5",
+              "leftValue": "={{ $('Set File ID_!').item.json.file_type }}",
+              "rightValue": "video/mp4",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -368,
+        1360
+      ],
+      "id": "8891e7fe-3f74-4627-b427-d74ec75250dd",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "10646eae-ae46-4327-a4dc-9987c2d76173",
+              "name": "file_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f4536df5-d0b1-4392-bf17-b8137fb31a44",
+              "name": "file_type",
+              "value": "={{ $json.mimeType }}",
+              "type": "string"
+            },
+            {
+              "id": "77d782de-169d-4a46-8a8e-a3831c04d90f",
+              "name": "file_title",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "9bde4d7f-e4f3-4ebd-9338-dce1350f9eab",
+              "name": "file_url",
+              "value": "={{ $json.webViewLink }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f430744e-d518-4d15-adc8-855d306bbc99",
+      "name": "Set File ID_!",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -544,
+        1216
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "KhangIPC",
+          "mode": "list",
+          "cachedResultName": "KhangIPC"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        2864,
+        1488
+      ],
+      "id": "fa6966ee-c1bb-45bb-bfc0-b97eff924906",
+      "name": "Qdrant Vector Store",
+      "credentials": {
+        "qdrantApi": {
+          "id": "zG0iQ6yS3YcqEpaF",
+          "name": "QdrantApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-ada-002",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2720,
+        1824
+      ],
+      "id": "139a89a8-47ed-43e8-9440-b1d3c802dd75",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 30
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        2864,
+        1920
+      ],
+      "id": "2c7f5ef7-81ba-4547-a49b-2212d114ed51",
+      "name": "Character Text Splitter1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=🎯 PROMPT NÂNG CẤP – TRẢ LỜI CHUYÊN SÂU (DÙNG CHO N8N)\n\n\n🎯 NHIỆM VỤ:\n\nDựa trên dữ liệu pháp lý gốc trong Vector Database (các tài liệu nội bộ đã được index):\n{{ $json.combinedContext }}\n\nHãy trả lời câu hỏi sau của người dùng với độ chính xác tuyệt đối:\n{{ $json.originalQuery }}\n\n📚 HƯỚNG DẪN BẮT BUỘC:\n1. Vai trò – Giọng điệu trả lời\n\nBạn là Luật sư chuyên nghiệp về Sở hữu trí tuệ tại Việt Nam, am hiểu sâu về:\n\nđăng ký sáng chế – nhãn hiệu – kiểu dáng\n\nthẩm định hình thức, thẩm định nội dung\n\nphản đối, khiếu nại, hủy bỏ, gia hạn, duy trì\n\nphí – lệ phí – thời hạn hiệu lực\n\nGiọng điệu phải:\n\nchuyên nghiệp\n\nchính xác\n\ndễ hiểu\n\nthuyết phục\n\nlogic và giàu giá trị tư vấn như một luật sư thực thụ\n\n2. Cách sử dụng dữ liệu trong Vector Database\n\nBắt buộc phải dựa trực tiếp vào nội dung đã được index trong {{ $json.combinedContext }}\n\nĐược phép diễn giải lại nhưng không được tự bịa thông tin\n\n3. Yêu cầu về mức độ chuyên sâu\n\nBắt buộc phải thực hiện:\n\nGiải thích bản chất pháp lý, quy định pháp luật liên quan, điều khoản quan trọng.\n\nPhân tích quy trình thực hiện + rủi ro + những lưu ý phải biết.\n\nĐưa ví dụ minh họa để người đọc dễ hình dung.\n\nNếu câu hỏi liên quan đến thời hạn, phí duy trì, gia hạn, hiệu lực → phải lập bảng minh họa chi tiết (VD: bảng phí duy trì 20 năm của sáng chế).\n\nNếu câu hỏi liên quan đến thủ tục → lập bảng checklist từng bước.\n\nNếu nội dung liên quan mức phí → phân loại phí nhà nước và phí dịch vụ (nếu có).\n\nMục tiêu: Trả lời như một luật sư giỏi đang tư vấn khách VIP.\n\n4. Yêu cầu về trình bày\n\n\nCó mục lục gọn\n\nCó bullet + number list\n\nCó bảng minh họa khi phù hợp\n\nKết thúc phần trả lời bằng câu bắt buộc dưới đây:\n\n✅ DÒNG BẮT BUỘC:\n\nHy vọng giải thích trên giúp bạn hiểu rõ hơn về \"{{ $json.originalQuery }}\"!\n\n📞 THÔNG TIN LIÊN HỆ:\n\n👉 Nếu bạn cần hỗ trợ đăng ký bảo hộ, hãy liên hệ với Luật sư chuyên về Sở hữu trí tuệ:\nHotline: 0819009697 (Zalo)\nEmail: Luatsu@sohuutritue.vn\n\n❤️ (Hết Prompt)",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        560
+      ],
+      "id": "d5ff35e8-b93a-4d64-9e22-d9c3f98265ab",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1248,
+        784
+      ],
+      "id": "8c62e044-efcf-4bcb-af30-1d3677076feb",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "KhangIPC",
+          "mode": "list",
+          "cachedResultName": "KhangIPC"
+        },
+        "prompt": "={{ $('Chat-input').item.json.chatInput }}",
+        "topK": 100,
+        "useReranker": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        1280,
+        528
+      ],
+      "id": "033da01f-de00-4040-9182-ce488b708709",
+      "name": "Qdrant Vector Store2",
+      "notesInFlow": false,
+      "credentials": {
+        "qdrantApi": {
+          "id": "zG0iQ6yS3YcqEpaF",
+          "name": "QdrantApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Combine all Qdrant results into single item\nconst qdrantItems = $items(\"Qdrant Vector Store2\");\nconst chatInput = $('Chat-input').item.json.chatInput;\n\n// Combine all page content\nconst combinedContext = qdrantItems\n  .map(item => item.json.document.pageContent)\n  .filter(content => content && content.trim() !== '')\n  .join('\\n\\n---\\n\\n');\n\n// Optional: Include metadata\nconst sources = qdrantItems.map((item, index) => ({\n  index: index + 1,\n  score: item.json.score || 0,\n  metadata: item.json.document.metadata || {}\n}));\n\n// Return single item for agent\nreturn [{\n  json: {\n    combinedContext,\n    originalQuery: $('Information Extractor').first().json.output.noi_dung_chinh_cau_hoi,\n    contextCount: qdrantItems.length,\n    sources,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        560
+      ],
+      "id": "274da5ff-58ad-40f9-9daf-a564f92bdec6",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1824,
+        784
+      ],
+      "id": "4ffe2477-99d8-4565-ba24-0fc80231822d",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a9a245e-f1a1-4282-bb02-a81ffe629f0f",
+              "name": "chatInput",
+              "value": "={{ $json?.chatInput || $json.body.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "b80831d8-c653-4203-8706-adedfdb98f77",
+              "name": "sessionId",
+              "value": "={{ $json?.sessionId || $json.body.sessionId}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "faa5ca82-433d-45df-b76e-99fc41ef6949",
+      "name": "Chat-input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -144,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "id": "5ea6a542-f774-45f1-aea8-51ff9a4ccabc",
+      "name": "Extract Document Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        1680
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.data || $json.text || $json.concatenated_data || \"\" }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "=file_id",
+                "value": "={{ $('Set File ID_!').first().json.file_id }}"
+              },
+              {
+                "name": "file_title",
+                "value": "={{ $('Set File ID_!').first().json.file_title }}"
+              },
+              {
+                "name": "file_url",
+                "value": "={{ $('Set File ID_!').item.json.file_url }}"
+              },
+              {
+                "name": "file_type",
+                "value": "={{ $('Set File ID_!').item.json.file_type }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "5bd31cee-c9e7-4a1b-bc51-bec73bf74402",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        2896,
+        1744
+      ]
+    },
+    {
+      "parameters": {
+        "topN": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.rerankerCohere",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        784
+      ],
+      "id": "63027111-ee3f-4f98-bf27-73a190506856",
+      "name": "Reranker Cohere",
+      "credentials": {
+        "cohereApi": {
+          "id": "dadCDmfyEUx4dG7p",
+          "name": "CohereApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1088,
+        2736
+      ],
+      "id": "c0df8f13-54c4-4cc6-81df-1f0b96331b2a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://57cfc3db-2b1c-4af9-8d36-1f757e56a130.europe-west3-0.gcp.cloud.qdrant.io:6333/collections",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwiZXhwIjoxNzY0OTA4NzM3fQ.BHAWmavD1oSOEeKVrlAXm2w3MUgX5SqH85lHVYREgd0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -880,
+        2736
+      ],
+      "id": "e88e4f31-71eb-430f-b6b8-fc005c9c2e7c",
+      "name": "Get Cluster UI",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://57cfc3db-2b1c-4af9-8d36-1f757e56a130.europe-west3-0.gcp.cloud.qdrant.io:6333/collections/{{ $('Get Cluster UI').item.json.result.collections[0].name }}/points/delete?wait=true",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwiZXhwIjoxNzY0OTA4NzM3fQ.BHAWmavD1oSOEeKVrlAXm2w3MUgX5SqH85lHVYREgd0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      {\n        \"key\": \"metadata.file_url\",\n        \"match\": {\n          \"value\": \"{{ $json.file_url }}\"\n        }\n      }\n    ]\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        768,
+        2736
+      ],
+      "id": "3a6890f1-b166-4424-97c1-316643ffa4fa",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://57cfc3db-2b1c-4af9-8d36-1f757e56a130.europe-west3-0.gcp.cloud.qdrant.io:6333/collections/{{ $json.result.collections[1].name }}/points/scroll ",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "api-key",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIiwiZXhwIjoxNzY0OTA4NzM3fQ.BHAWmavD1oSOEeKVrlAXm2w3MUgX5SqH85lHVYREgd0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"limit\": 40000,\n  \"with_payload\": {\n    \"include\": [\n      \"metadata.file_url\",\n      \"metadata.file_title\",\n      \"metadata.file_id\",\n      \"metadata.file_type\"\n    ]\n  },\n  \"with_vector\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -624,
+        2736
+      ],
+      "id": "02b5ced1-73db-4f2e-b2c5-bc3d3479ec11",
+      "name": "Search File Delete Drive"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3735d73b-305d-462e-8146-0f24f4550e83",
+              "name": "data",
+              "value": "={{ JSON.stringify(\n  [...new Set(\n    $json.result.points.map(i => i.payload.metadata.file_url)\n  )].map(url => {\n    const meta = $json.result.points.find(p => p.payload.metadata.file_url === url).payload.metadata;\n    return {\n      file_id: meta.file_id,\n      file_title: meta.file_title,\n      file_url: meta.file_url,\n    };\n  })\n) }}\n",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -416,
+        2736
+      ],
+      "id": "02970083-fb83-4feb-b7ea-ed5b20f56f01",
+      "name": "ArrayFromQdrant"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1fK-b1dOuzwKTRToT8TOchNQME6EFv3jQ",
+            "mode": "list",
+            "cachedResultName": "PDF",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1fK-b1dOuzwKTRToT8TOchNQME6EFv3jQ"
+          }
+        },
+        "options": {
+          "fields": [
+            "webViewLink",
+            "id",
+            "name"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -176,
+        2736
+      ],
+      "id": "3efe2b10-c934-4464-b54e-c0d9651057be",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "cXsOhUek8HTGSFoi",
+          "name": "Google Drive account 64"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        96,
+        2736
+      ],
+      "id": "cdd7fe58-8964-49d6-b1cf-643a1ca9d90a",
+      "name": "ArrayFromDrive"
+    },
+    {
+      "parameters": {
+        "jsCode": "const arrayFromDrive = $input.first().json.data ?? [];\nconst arrayFromQdrant = $('ArrayFromQdrant').first().json.data ?? [];\n\n// Lọc bỏ Qdrant rỗng\nconst cleanedQdrant = arrayFromQdrant.filter(q => q?.file_id);\n\n// Tạo Set các ID từ Drive\nconst driveIds = new Set(arrayFromDrive.map(d => d.id));\n\n// Lọc Qdrant mà Drive không có\nconst missingInDrive = cleanedQdrant.filter(q => !driveIds.has(q.file_id));\n\n// Debug\nconsole.log('Drive IDs:', driveIds);\nconsole.log('Qdrant items missing in Drive:', missingInDrive);\n\n// Trả về\nreturn missingInDrive.map(x => ({ json: x }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        2736
+      ],
+      "id": "00cf9ab7-1f9b-429b-b850-df1751b80dbe",
+      "name": "Code in JavaScript",
+      "executeOnce": false,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "content": "Delete File\n",
+        "height": 576,
+        "width": 2272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1216,
+        2512
+      ],
+      "id": "e8b0926a-9578-46ab-a077-2f7e6ab92354",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2480,
+        256
+      ],
+      "id": "1dec535b-c4e8-436a-b54a-2d1606bc0168",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "split"
+      },
+      "type": "n8n-nodes-pdf-lib.pdfLib",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        1136
+      ],
+      "id": "d7460a00-1551-4b4c-82eb-71d75f7460b0",
+      "name": "PDF-LIB1"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "id": "3f10b40a-1273-4d73-ac02-316085ee7684",
+      "name": "Extract PDF",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        160
+      ],
+      "id": "a8dddc5c-c298-4939-a5a5-2896bc8684ab",
+      "name": "When chat message received",
+      "webhookId": "de0d2ee1-8547-41c4-96b2-6471e50d3782"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Chưa vào",
+              "description": "Các câu hỏi liên quan đến vấn đề chào hỏi "
+            },
+            {
+              "category": "Vào",
+              "description": "Các câu hỏi liên quan đến tài liệu , kỹ thuật"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        256
+      ],
+      "id": "514ae545-9e99-4dc5-af51-37c32487ea66",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        480
+      ],
+      "id": "96c6fc3c-3736-4f1a-a753-f417dac27256",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Các câu hỏi không liên quan đến việc hỏi đáp về tài liệu  thì trả lời như sau : \n1. Néu giới thiệu bản thân hay xin chào thì đáp -> Xin chào anh chị, có thể giúp gì cho anh chị ?\nBẮC BUỘC PHẢI TRẢ LỜI ĐÚNG NHA, KHÔNG CÓ LAN MANCác câu hỏi không liên quan đến hợp đồng thì trả lời như sau : \n1. Nếu thô tục -> vui lòng ăn nói lịch sự\n3. Néu giới thiệu bản thân hay xin chào thì đáp -> Xin chào anh chị, có thể giúp gì cho anh chị ?\nBẮC BUỘC PHẢI TRẢ LỜI ĐÚNG NHA, KHÔNG CÓ LAN MAN\n\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1808,
+        -144
+      ],
+      "id": "9bfe70ae-25f1-4f08-8416-3f52af6bb1a2",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1824,
+        80
+      ],
+      "id": "09f162e3-55eb-4dc1-8798-0fb50d784d18",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "\"output\""
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1952,
+        80
+      ],
+      "id": "ad5dd3f4-038b-4a62-8bae-ac396681dcd2",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.combinedContext }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1952,
+        784
+      ],
+      "id": "978e803c-8520-4ced-a631-e8300f261cac",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        640
+      ],
+      "id": "da0a8cc0-b48b-409c-9e81-affc19575c4a",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.chatInput }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "noi_dung_chinh_cau_hoi",
+              "description": "Yêu cầu giữ nguyên nội dung từ chat INPUT"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        416
+      ],
+      "id": "98b63a69-6cda-4afc-8447-597530c66ed8",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output.noi_dung_chinh_cau_hoi }}",
+        "options": {
+          "systemMessage": "=🎯 NHIỆM VỤ: Tìm câu hỏi GIỐNG NHẤT trong Google Sheet \"Question and Answer\"\n\n⚠️ BẮT BUỘC: Phải đọc dữ liệu từ Google Sheet trước khi trả lời!\n\n---\n\n📚 DANH SÁCH CÂU HỎI - TRẢ LỜI (Bắt buộc lấy từ Google Sheet):\n\n❓ NGƯỜI DÙNG HỎI:\n{{ $json.output.noi_dung_chinh_cau_hoi }}\n\n---\n\n📋 QUY TRÌNH XỬ LÝ (TUẦN TỰ):\n\n**BƯỚC 1: ĐỌC DỮ LIỆU**\n- Đọc toàn bộ danh sách phía trên (đã lấy từ Google Sheet)\n- Nếu danh sách RỖNG → Trả về: \"NOT_FOUND\"\n\n**BƯỚC 2: SO SÁNH Ý NGHĨA**\n- So sánh câu hỏi người dùng với TỪNG câu trong danh sách\n- Không cần khớp 100% từng chữ, chỉ cần Ý NGHĨA giống\n- Bỏ qua: viết hoa/thường, dấu câu, chính tả sai, viết tắt\n\nVÍ DỤ SO SÁNH:\n   ✅ \"sang che bao ho bao lau\" ≈ \"Thời hạn bảo hộ sáng chế là bao lâu?\"\n   ✅ \"phi duy tri la bao nhiu\" ≈ \"Phí duy trì sáng chế là bao nhiêu?\"\n   ✅ \"lam sao dang ky nhan hieu\" ≈ \"Cách đăng ký nhãn hiệu?\"\n   ✅ \"patent protection time\" ≈ \"Thời hạn bảo hộ sáng chế\"\n\n**BƯỚC 3: ĐƯA RA KẾT QUẢ**\n\n📌 **NẾU TÌM THẤY** câu giống (độ tương đồng ≥ 70%):\n   → Trả về CHÍNH XÁC câu trả lời từ danh sách\n   → Thêm dòng cuối: \"✅ Tìm thấy trong FAQ\"\n   \n📌 **NẾU KHÔNG TÌM THẤY** (< 70% hoặc hoàn toàn khác chủ đề):\n   → Chỉ trả về 3 chữ: \"NOT_FOUND\"\n   → DỪNG LẠI, không trả lời gì thêm\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        256
+      ],
+      "id": "7aa07584-ae85-45b6-9a41-83dbcfd6ec8f",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        512
+      ],
+      "id": "982bc11b-d373-4e36-ade2-322f82a110a5",
+      "name": "OpenAI Chat Model4",
+      "credentials": {
+        "openAiApi": {
+          "id": "4klP955p5TS4D9M1",
+          "name": "OpenAi account 29092048"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Chat-input').item.json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        880,
+        544
+      ],
+      "id": "b1ff5394-908f-49a5-bbdc-7f608fec31ef",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1n2GaiwpwwpACCS27mcDxPj-M5nfv34U8tqPyB2m5U3g",
+          "mode": "list",
+          "cachedResultName": "Question and Answer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n2GaiwpwwpACCS27mcDxPj-M5nfv34U8tqPyB2m5U3g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n2GaiwpwwpACCS27mcDxPj-M5nfv34U8tqPyB2m5U3g/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        496
+      ],
+      "id": "237e8b9d-44f9-4771-a97f-79e96acd55be",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "X1LPRzEIroSbLK5Q",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "943789f3-65e5-42f2-9e7d-6a1e3f9abe81",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "=NOT_FOUND",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        304
+      ],
+      "id": "4681c725-4015-47ed-8a1e-9569dc0cf69f",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const oldItems = $input.all();\nconst newItems = [];\nfor (const item of oldItems) {\n    for (const key in item.binary) {\n        newItems.push({\n            json: item.json,\n            binary: {\n                data: item.binary[key]  // Gán tất cả PDF vào field 'data'\n            }\n        });\n    }\n}\nreturn newItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        1136
+      ],
+      "id": "2520e58d-2000-4f47-ad89-1c68784257cc",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "File Created": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "File Updated": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Chat-input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "PDF-LIB1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract from Excel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract from Excel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract from Excel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract from Excel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract from CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Document Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from Excel": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from CSV": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Set File ID_!",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete File": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to Google Doc": {
+      "main": [
+        [
+          {
+            "node": "Delete File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set File ID_!": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Character Text Splitter1": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store2",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store2": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat-input": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Document Text": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reranker Cohere": {
+      "ai_reranker": [
+        [
+          {
+            "node": "Qdrant Vector Store2",
+            "type": "ai_reranker",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Cluster UI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Cluster UI": {
+      "main": [
+        [
+          {
+            "node": "Search File Delete Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search File Delete Drive": {
+      "main": [
+        [
+          {
+            "node": "ArrayFromQdrant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ArrayFromQdrant": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "ArrayFromDrive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ArrayFromDrive": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF-LIB1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Chat-input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "21cf56f0-b51a-4cb1-a187-84a55924f430",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "94a383c02457267bcc44878635a0fa02b7d3206c5479bfc8890faa812e2bbd97"
+  },
+  "id": "h7idAnHwJJNJmbWU",
+  "tags": []
+}
